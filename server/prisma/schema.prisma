@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  predictions Prediction[]
+  firstName String?
+  lastName  String?
+  phone     String?
+  avatar    String?
+}
+model Prediction {
+
+  id         Int      @id @default(autoincrement())
+
+  text       String
+  label      String
+  confidence Float
+
+  createdAt  DateTime @default(now())
+
+  userId     Int
+  user       User @relation(fields: [userId], references: [id])
+
+}

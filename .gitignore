@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Model weights (1.1 GB, over GitHub's 100 MB file limit)
+backend/model/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
